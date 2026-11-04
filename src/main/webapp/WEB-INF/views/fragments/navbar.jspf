@@ -1,0 +1,30 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav class="navbar navbar-expand-lg bg-white py-2 site-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="<c:url value='/welcome'/>">
+            <span class="brand-mark"><i class="fa-solid fa-boxes-stacked"></i></span>
+            GestionStock
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+                aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <div class="ms-auto navbar-nav align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                <a class="nav-link ${pageContext.request.requestURI.endsWith('/welcome') || pageContext.request.requestURI.endsWith('/') ? 'active' : ''}"
+                   href="<c:url value='/welcome'/>">
+                    <i class="fa-solid fa-house"></i>Accueil
+                </a>
+                <a class="nav-link ${pageContext.request.requestURI.contains('/produits') ? 'active' : ''}"
+                   href="<c:url value='/produits'/>">
+                    <i class="fa-solid fa-boxes-stacked"></i>Produits
+                </a>
+                <a class="nav-link ${pageContext.request.requestURI.contains('/categories') ? 'active' : ''}"
+                   href="<c:url value='/categories'/>">
+                    <i class="fa-solid fa-tags"></i>Catégories
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

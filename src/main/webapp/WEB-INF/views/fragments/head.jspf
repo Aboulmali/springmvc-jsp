@@ -1,0 +1,250 @@
+<%@ page pageEncoding="UTF-8" %>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GestionStock | Bienvenue</title>
+    <link rel="stylesheet"
+          href="<c:url value='/webjars/bootstrap/5.3.3/css/bootstrap.min.css'/>">
+    <link rel="stylesheet"
+          href="<c:url value='/webjars/font-awesome/6.4.2/css/all.min.css'/>">
+    <style>
+        :root {
+            --ink: #17233c;
+            --muted: #69758b;
+            --primary: #536dfe;
+            --secondary: #8b5cf6;
+            --soft: #f5f7ff;
+        }
+
+        body {
+            color: var(--ink);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #fff;
+        }
+
+        .navbar-brand {
+            color: var(--ink);
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .site-navbar {
+            border-bottom: 1px solid #e6e9f0;
+            box-shadow: 0 2px 8px rgba(23, 35, 60, .04);
+        }
+
+        .site-navbar .navbar-brand {
+            font-size: .95rem;
+            font-weight: 700;
+        }
+
+        .site-navbar .nav-link {
+            border-radius: 7px;
+            color: #68758b;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 8px 12px;
+        }
+
+        .site-navbar .nav-link:hover {
+            background: #f3f6fb;
+            color: var(--primary);
+        }
+
+        .site-navbar .nav-link.active {
+            background: #eaf2ff;
+            color: #1769d2;
+        }
+
+        .site-navbar .nav-link i {
+            color: inherit;
+            margin-right: 5px;
+        }
+
+        .brand-mark {
+            align-items: center;
+            background: #1769d2;
+            border-radius: 6px;
+            color: #fff;
+            display: inline-flex;
+            font-size: .8rem;
+            height: 24px;
+            justify-content: center;
+            margin-right: 8px;
+            width: 24px;
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 87% 12%, rgba(139, 92, 246, .18), transparent 28%),
+                radial-gradient(circle at 12% 20%, rgba(83, 109, 254, .13), transparent 32%),
+                var(--soft);
+            overflow: hidden;
+            padding: 92px 0 110px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 5vw, 4.6rem);
+            font-weight: 800;
+            letter-spacing: -.06em;
+            line-height: 1.05;
+            max-width: 680px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(100deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-copy {
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.75;
+            max-width: 570px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #4059e8;
+            border-color: #4059e8;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, .88);
+            border: 1px solid rgba(83, 109, 254, .14);
+            border-radius: 24px;
+            box-shadow: 0 24px 70px rgba(54, 70, 125, .15);
+            transform: rotate(2deg);
+        }
+
+        .dashboard-card .card-header {
+            background: transparent;
+            border: 0;
+        }
+
+        .metric {
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .metric-purple { background: #f0edff; color: #6941c6; }
+        .metric-blue { background: #eaf1ff; color: #315bdc; }
+        .metric-green { background: #e9fbf3; color: #159570; }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .feature-card {
+            border: 1px solid #edf0f7;
+            border-radius: 18px;
+            height: 100%;
+            padding: 28px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 16px 35px rgba(40, 54, 100, .09);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            align-items: center;
+            background: var(--soft);
+            border-radius: 13px;
+            color: var(--primary);
+            display: flex;
+            font-size: 1.25rem;
+            height: 48px;
+            justify-content: center;
+            margin-bottom: 20px;
+            width: 48px;
+        }
+
+        .feature-card p, .text-muted {
+            color: var(--muted) !important;
+            line-height: 1.7;
+        }
+
+        .cta {
+            background: linear-gradient(110deg, #536dfe, #7c4dff);
+            border-radius: 28px;
+            color: #fff;
+        }
+
+        footer { color: var(--muted); }
+
+        .page-shell {
+            background: #f8faff;
+            min-height: calc(100vh - 58px);
+        }
+
+        .page-heading {
+            background: linear-gradient(135deg, #fff, #f1f5ff);
+            border: 1px solid #e5eafb;
+            border-radius: 22px;
+            padding: 30px;
+        }
+
+        .page-card {
+            background: #fff;
+            border: 1px solid #e8ecf4;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(40, 54, 100, .06);
+        }
+
+        .page-card-header {
+            border-bottom: 1px solid #edf0f6;
+            padding: 22px 24px;
+        }
+
+        .category-row {
+            border-bottom: 1px solid #f0f2f7;
+            padding: 16px 24px;
+            transition: background .2s ease;
+        }
+
+        .category-row:hover {
+            background: #fafbff;
+        }
+
+        .category-icon {
+            align-items: center;
+            background: #edf3ff;
+            border-radius: 11px;
+            color: #1769d2;
+            display: inline-flex;
+            height: 40px;
+            justify-content: center;
+            margin-right: 12px;
+            width: 40px;
+        }
+
+        .form-control {
+            border-color: #dfe4ef;
+            border-radius: 10px;
+            padding: 11px 14px;
+        }
+
+        .form-control:focus {
+            border-color: #7b9ff0;
+            box-shadow: 0 0 0 .2rem rgba(83, 109, 254, .13);
+        }
+    </style>
+</head>

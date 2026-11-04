@@ -1,0 +1,5 @@
+<%@ page pageEncoding="UTF-8" %>
+<footer class="container py-4 border-top text-center small">
+    <span>&copy; 2026 GestionStock. Une gestion simple, efficace et accessible.</span>
+</footer>
+<script src="<c:url value='/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js'/>"></script>

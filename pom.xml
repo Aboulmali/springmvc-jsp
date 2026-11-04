@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.aboulma</groupId>
+  <artifactId>springmvc-jsp</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <!-- Très important : Un projet Spring MVC classique génère un fichier WAR pour être déployé sur Tomcat -->
+  <packaging>war</packaging>
+
+  <name>springmvc-jsp Maven Webapp</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <!-- Versions compatibles avec Tomcat 9 et l'API javax.* -->
+    <spring.version>5.3.39</spring.version>
+    <hibernate.version>5.6.15.Final</hibernate.version>
+    <lombok.version>1.18.34</lombok.version>
+    <webjars.version>5.3.3</webjars.version>
+    <webjars.servlet.version>1.6</webjars.servlet.version>
+  </properties>
+
+  <dependencies>
+    <!-- Contient Spring Context, Core, Beans et AOP. C'est le moteur IoC de base -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+    <!-- Contient Spring Web MVC, le moteur MVC de Spring -->
+    <!-- Active les fonctionnalités Web et l'architecture Modèle-Vue-Contrôleur (MVC) -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+    <!-- Contient Hibernate Core, le moteur ORM de base -->
+    <!-- Permet à Spring de s'intégrer proprement avec Hibernate et de gérer @Transactional -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-orm</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+    <!-- Le framework ORM Hibernate qui va traduire vos objets Java en requêtes SQL -->
+    <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>${hibernate.version}</version>
+    </dependency>
+    <!-- Le pilote (Driver) officiel pour permettre à Java de parler avec votre base PostgreSQL -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.4</version>
+    </dependency>
+    <!-- Génération de getters, setters, constructeurs et autres méthodes Java -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- Pool de connexions (Recommandé) : Permet de gérer efficacement les connexions à la BDD -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-dbcp2</artifactId>
+      <version>2.12.0</version>
+    </dependency>
+    <!-- L'API Servlet javax : fournie par Tomcat 9 à l'exécution -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>4.0.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- JSTL javax pour les pages JSP (c:forEach, c:if, etc.) -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>jstl</artifactId>
+      <version>1.2</version>
+    </dependency>
+    <!-- Bootstrap : framework CSS pour le design des pages JSP -->
+    <dependency>
+      <groupId>org.webjars</groupId>
+      <artifactId>bootstrap</artifactId>
+      <version>${webjars.version}</version>
+    </dependency>
+    <!-- Font Awesome : icônes pour les boutons et éléments visuels -->
+    <dependency>
+      <groupId>org.webjars</groupId>
+      <artifactId>font-awesome</artifactId>
+      <version>6.4.2</version>
+    </dependency>
+    <!-- Résolution des chemins WebJars sans version dans l'URL -->
+    <dependency>
+      <groupId>org.webjars</groupId>
+      <artifactId>webjars-locator</artifactId>
+      <version>0.47</version>
+    </dependency>
+    <!-- Exposition des ressources WebJars sous /webjars/* pour Tomcat 9 -->
+    <dependency>
+      <groupId>org.webjars</groupId>
+      <artifactId>webjars-servlet-2.x</artifactId>
+      <version>${webjars.servlet.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.1</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>springmvc-jsp</finalName>
+    <plugins>
+      <!-- Plugin indispensable pour compiler un projet WAR sans avoir besoin d'un fichier web.xml physique -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
